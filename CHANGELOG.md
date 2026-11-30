@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Internal** The Slack notice for each published version (release and beta) now comes from the organization reusable workflow, so the repo no longer keeps its own notification scripts and webhook secret [ATR-3158](https://janiscommerce.atlassian.net/browse/ATR-3158)
+
 ## [3.6.1] - 2026-02-21
 
 ### Fixed
