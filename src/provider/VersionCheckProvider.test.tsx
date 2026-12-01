@@ -8,6 +8,7 @@ import updateApp from '../lib/install/updateApp';
 import isUpdateAvailable from '../lib/install/isUpdateAvailable';
 import getInstallSource from '../lib/install/getInstallSource';
 import UpdatePrompt from '../ui/UpdatePrompt';
+import WarningPrompt from '../ui/WarningPrompt';
 import BlockingScreen from '../ui/BlockingScreen';
 import {VersionCheckProvider, useVersionCheck} from './VersionCheckProvider';
 
@@ -43,7 +44,7 @@ const WARNING_TIME = Date.parse('2026-12-20T12:00:00.000Z');
 const BLOCKING_TIME = Date.parse('2027-01-20T12:00:00.000Z');
 
 const texts = {
-	warningTitle: 'Warning title',
+	warningTitle: (date: Date) => `Update before ${date.toISOString()}`,
 	warningMessage: (date: Date) => `Works until ${date.toISOString()}`,
 	blockingTitle: 'Blocking title',
 	blockingMessage: (date: Date) => `Blocked since ${date.toISOString()}`,
@@ -88,6 +89,8 @@ const getTexts = (renderer: ReactTestRenderer) =>
 	renderer.root.findAllByType(Typography).map(({props}) => props.children);
 
 const getPrompt = (renderer: ReactTestRenderer) => renderer.root.findAllByType(UpdatePrompt)[0];
+
+const getWarning = (renderer: ReactTestRenderer) => renderer.root.findAllByType(WarningPrompt)[0];
 
 const pressButton = async (renderer: ReactTestRenderer, value: string) => {
 	await act(async () => {
@@ -186,7 +189,7 @@ describe('VersionCheckProvider', () => {
 			const renderer = renderProvider();
 			await runCheck(WARNING_TIME);
 
-			expect(getPrompt(renderer).props.title).toBe(texts.warningTitle);
+			expect(getTexts(renderer)).toContain('Update before 2027-01-15T12:00:00.000Z');
 			expect(getTexts(renderer)).toContain('Works until 2027-01-15T12:00:00.000Z');
 		});
 
@@ -195,25 +198,25 @@ describe('VersionCheckProvider', () => {
 			await runCheck(WARNING_TIME);
 			await pressButton(renderer, texts.laterButton);
 
-			expect(getPrompt(renderer)).toBeUndefined();
+			expect(getWarning(renderer)).toBeUndefined();
 			expect(mockStorageSet).toHaveBeenCalledWith('postponed.warning', true, {expiresAt: 120});
 
 			const restarted = renderProvider();
 			await runCheck(WARNING_TIME);
-			expect(getPrompt(restarted)).toBeUndefined();
+			expect(getWarning(restarted)).toBeUndefined();
 
 			expirePostponements();
 			await runCheck(WARNING_TIME);
-			expect(getPrompt(restarted).props.title).toBe(texts.warningTitle);
+			expect(getWarning(restarted)).toBeDefined();
 		});
 
-		it('is postponed when the sheet is swiped away', async () => {
+		it('is postponed when closed from the modal itself', async () => {
 			const renderer = renderProvider();
 			await runCheck(WARNING_TIME);
 
-			act(() => renderer.root.findByType(SwipeUp).props.onClose());
+			act(() => renderer.root.findByType(Modal).props.oncloseCallback());
 
-			expect(getPrompt(renderer)).toBeUndefined();
+			expect(getWarning(renderer)).toBeUndefined();
 			expect(mockStorageSet).toHaveBeenCalledWith('postponed.warning', true, {expiresAt: 120});
 		});
 
@@ -249,7 +252,7 @@ describe('VersionCheckProvider', () => {
 
 			await pressButton(renderer, texts.updateButton);
 
-			expect(getPrompt(renderer)).toBeUndefined();
+			expect(getWarning(renderer)).toBeUndefined();
 			expect(mockStorageSet).toHaveBeenCalledWith('postponed.warning', true, {expiresAt: 120});
 		});
 
@@ -264,7 +267,8 @@ describe('VersionCheckProvider', () => {
 			await runCheck(WARNING_TIME);
 
 			expect(mockIsUpdateAvailable).not.toHaveBeenCalled();
-			expect(getPrompt(renderer)?.props.title).not.toBe(texts.updateAvailableTitle);
+			expect(getPrompt(renderer)).toBeUndefined();
+			expect(getWarning(renderer)).toEqual(isPostponed ? undefined : expect.anything());
 		});
 	});
 

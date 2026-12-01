@@ -34,7 +34,7 @@ The current time comes from the server (`Date` + `Age` headers). Offline, the la
 | updateAvailableTtl | (optional) Number | Minutes the new version modal or Play dialog stays hidden after Later. Default 120                                    |
 | debug              | (optional) Bool   | Also checks on development builds (`__DEV__`), to try the flows locally. Published builds always check. Default false |
 
-`texts` keys: `warningTitle`, `blockingTitle`, `updateAvailableTitle`, `updateAvailableMessage`, `updateButton`, `laterButton`, `updateUnavailable` (Play Store doesn't offer the new version yet), `updateFailed`, and `warningMessage` / `blockingMessage`, which are functions that receive the blocking `Date` so the app formats it in the user's language.
+`texts` keys: `blockingTitle`, `updateAvailableTitle`, `updateAvailableMessage`, `updateButton`, `laterButton`, `updateUnavailable` (Play Store doesn't offer the new version yet), `updateFailed`, and `warningTitle` / `warningMessage` / `blockingMessage`, which are functions that receive the blocking `Date` so the app formats it in the user's language.
 
 ### Usage
 
@@ -46,7 +46,7 @@ import {VersionCheckProvider, useVersionCheck} from '@janiscommerce/app-check-up
 const LoggedApp = ({children}) => (
 	<VersionCheckProvider
 		texts={{
-			warningTitle: t('appCommon.title.updateRequired'),
+			warningTitle: (date) => t('appCommon.title.updateBefore', {date: formatDate(date)}),
 			warningMessage: (date) =>
 				t('appCommon.message.versionStopsWorking', {date: formatDate(date)}),
 			blockingTitle: t('appCommon.title.versionNotSupported'),

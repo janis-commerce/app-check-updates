@@ -1,5 +1,5 @@
 export interface VersionCheckTexts {
-	warningTitle: string;
+	warningTitle: (blockingDate: Date) => string;
 	warningMessage: (blockingDate: Date) => string;
 	blockingTitle: string;
 	blockingMessage: (blockingDate: Date) => string;

@@ -21,6 +21,7 @@ import {
 } from '../lib/postponements';
 import {VersionCheckTexts} from '../ui/texts';
 import UpdatePrompt from '../ui/UpdatePrompt';
+import WarningPrompt from '../ui/WarningPrompt';
 import BlockingScreen from '../ui/BlockingScreen';
 
 interface VersionCheckProviderProps {
@@ -182,9 +183,8 @@ export const VersionCheckProvider = ({
 				/>
 			)}
 			{visibleModal?.type === 'warning' && (
-				<UpdatePrompt
-					title={texts.warningTitle}
-					message={texts.warningMessage(new Date(visibleModal.blockingDate))}
+				<WarningPrompt
+					blockingDate={visibleModal.blockingDate}
 					texts={texts}
 					onUpdate={() => updateFromPrompt(visibleModal.newVersionNumber, postponeWarningPrompt)}
 					onClose={postponeWarningPrompt}

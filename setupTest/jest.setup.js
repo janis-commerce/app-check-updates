@@ -81,6 +81,8 @@ jest.mock('@janiscommerce/ui-native', () => ({
 	Typography: ({children}) => children,
 	Button: () => null,
 	ScreenActions: () => null,
+	Icon: () => null,
+	palette: {warning: {main: '#FF8D10'}},
 }));
 
 jest.mock('../src/lib/crashlytics/index.ts', () => ({
