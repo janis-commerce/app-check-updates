@@ -72,6 +72,8 @@ jest.mock('@janiscommerce/app-storage', () => {
 // The real package pulls peers (reanimated, gesture-handler) that are not installed here
 jest.mock('@janiscommerce/ui-native', () => ({
 	Modal: ({children}) => children,
+	SwipeUp: ({children}) => children,
+	SwipeUpView: ({children}) => children,
 	Typography: ({children}) => children,
 	Button: () => null,
 	ScreenActions: () => null,

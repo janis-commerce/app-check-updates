@@ -1,7 +1,7 @@
 import React from 'react';
 import TestRenderer, {act, ReactTestRenderer} from 'react-test-renderer';
 import Storage from '@janiscommerce/app-storage';
-import {Button, Modal, ScreenActions, Typography} from '@janiscommerce/ui-native';
+import {Button, Modal, ScreenActions, SwipeUp, Typography} from '@janiscommerce/ui-native';
 import getJanisAppInfo from '../lib/appInfo';
 import getVersionsInfo from '../lib/versions/getVersionsInfo';
 import updateApp from '../lib/install/updateApp';
@@ -207,11 +207,11 @@ describe('VersionCheckProvider', () => {
 			expect(getPrompt(restarted).props.title).toBe(texts.warningTitle);
 		});
 
-		it('is postponed when closed from the modal itself', async () => {
+		it('is postponed when the sheet is swiped away', async () => {
 			const renderer = renderProvider();
 			await runCheck(WARNING_TIME);
 
-			act(() => renderer.root.findByType(Modal).props.oncloseCallback());
+			act(() => renderer.root.findByType(SwipeUp).props.onClose());
 
 			expect(getPrompt(renderer)).toBeUndefined();
 			expect(mockStorageSet).toHaveBeenCalledWith('postponed.warning', true, {expiresAt: 120});
@@ -345,12 +345,12 @@ describe('VersionCheckProvider', () => {
 					?.props.onPress();
 			});
 
-			expect(renderer.root.findByType(Modal).props.canClose).toBe(false);
+			expect(renderer.root.findByType(SwipeUp).props.enablePanDownToClose).toBe(false);
 			expect(getLaterButton()?.props.disabled).toBe(true);
 
 			await act(async () => resolveUpdate('failed'));
 
-			expect(renderer.root.findByType(Modal).props.canClose).toBe(true);
+			expect(renderer.root.findByType(SwipeUp).props.enablePanDownToClose).toBe(true);
 			expect(getLaterButton()?.props.disabled).toBe(false);
 		});
 
