@@ -1,6 +1,6 @@
 import React from 'react';
 import {StyleSheet, View} from 'react-native';
-import {Modal, ScreenActions, Typography} from '@janiscommerce/ui-native';
+import {Button, Icon, Modal, Typography, palette} from '@janiscommerce/ui-native';
 import {VersionCheckTexts} from './texts';
 import useUpdateAction, {UpdateResult} from './useUpdateAction';
 
@@ -13,17 +13,31 @@ interface BlockingScreenProps {
 const styles = StyleSheet.create({
 	container: {
 		flex: 1,
+		justifyContent: 'space-between',
+		paddingHorizontal: 32,
+		paddingTop: 80,
+		paddingBottom: 97,
 	},
 	content: {
-		flex: 1,
-		justifyContent: 'center',
-		padding: 24,
+		alignItems: 'center',
+	},
+	iconCircle: {
+		padding: 16,
+		borderWidth: 2,
+		borderRadius: 48,
+		borderColor: palette.error.main,
+	},
+	title: {
+		marginTop: 16,
+		textAlign: 'center',
 	},
 	message: {
-		marginTop: 12,
+		marginTop: 24,
+		textAlign: 'center',
 	},
 	feedback: {
 		marginTop: 16,
+		textAlign: 'center',
 	},
 });
 
@@ -34,17 +48,18 @@ const BlockingScreen = ({blockingDate, texts, onUpdate}: BlockingScreenProps) =>
 		<Modal visible fullScreen canClose={false}>
 			<View style={styles.container}>
 				<View style={styles.content}>
-					<Typography type="heading" size="medium">
+					<View style={styles.iconCircle}>
+						<Icon name="lock" size={48} color={palette.error.main} />
+					</View>
+					<Typography type="heading" size="large" style={styles.title}>
 						{texts.blockingTitle}
 					</Typography>
-					<Typography style={styles.message}>
+					<Typography type="body" size="large" style={styles.message}>
 						{texts.blockingMessage(new Date(blockingDate))}
 					</Typography>
 					{!!feedback && <Typography style={styles.feedback}>{feedback}</Typography>}
 				</View>
-				<ScreenActions
-					actions={[{value: texts.updateButton, isLoading: isUpdating, onPress: handleUpdate}]}
-				/>
+				<Button value={texts.blockingUpdateButton} isLoading={isUpdating} onPress={handleUpdate} />
 			</View>
 		</Modal>
 	);

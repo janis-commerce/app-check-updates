@@ -6,6 +6,7 @@ export interface VersionCheckTexts {
 	updateAvailableTitle: string;
 	updateAvailableMessage: string;
 	updateButton: string;
+	blockingUpdateButton: string;
 	laterButton: string;
 	updateUnavailable: string;
 	updateFailed: string;

@@ -1,7 +1,7 @@
 import React from 'react';
 import TestRenderer, {act, ReactTestRenderer} from 'react-test-renderer';
 import Storage from '@janiscommerce/app-storage';
-import {Button, Modal, ScreenActions, SwipeUp, Typography} from '@janiscommerce/ui-native';
+import {Button, Modal, SwipeUp, Typography} from '@janiscommerce/ui-native';
 import getJanisAppInfo from '../lib/appInfo';
 import getVersionsInfo from '../lib/versions/getVersionsInfo';
 import updateApp from '../lib/install/updateApp';
@@ -51,6 +51,7 @@ const texts = {
 	updateAvailableTitle: 'New version title',
 	updateAvailableMessage: 'New version message',
 	updateButton: 'Update',
+	blockingUpdateButton: 'Update app',
 	laterButton: 'Later',
 	updateUnavailable: 'Update unavailable',
 	updateFailed: 'Update failed',
@@ -102,7 +103,8 @@ const pressButton = async (renderer: ReactTestRenderer, value: string) => {
 };
 
 const getUpdateAction = (renderer: ReactTestRenderer) =>
-	renderer.root.findByType(ScreenActions).props.actions[0];
+	renderer.root.findAllByType(Button).find(({props}) => props.value === texts.blockingUpdateButton)
+		?.props;
 
 describe('VersionCheckProvider', () => {
 	let saved: Record<string, unknown>;

@@ -34,7 +34,7 @@ The current time comes from the server (`Date` + `Age` headers). Offline, the la
 | updateAvailableTtl | (optional) Number | Minutes the new version modal or Play dialog stays hidden after Later. Default 120                                    |
 | debug              | (optional) Bool   | Also checks on development builds (`__DEV__`), to try the flows locally. Published builds always check. Default false |
 
-`texts` keys: `blockingTitle`, `updateAvailableTitle`, `updateAvailableMessage`, `updateButton`, `laterButton`, `updateUnavailable` (Play Store doesn't offer the new version yet), `updateFailed`, and `warningTitle` / `warningMessage` / `blockingMessage`, which are functions that receive the blocking `Date` so the app formats it in the user's language.
+`texts` keys: `blockingTitle`, `updateAvailableTitle`, `updateAvailableMessage`, `updateButton`, `blockingUpdateButton`, `laterButton`, `updateUnavailable` (Play Store doesn't offer the new version yet), `updateFailed`, and `warningTitle` / `warningMessage` / `blockingMessage`, which are functions that receive the blocking `Date` so the app formats it in the user's language.
 
 ### Usage
 
@@ -55,6 +55,7 @@ const LoggedApp = ({children}) => (
 			updateAvailableTitle: t('appCommon.title.newVersionAvailable'),
 			updateAvailableMessage: t('appCommon.message.newVersionAvailable'),
 			updateButton: t('appCommon.action.update'),
+			blockingUpdateButton: t('appCommon.action.updateApp'),
 			laterButton: t('appCommon.action.later'),
 			updateUnavailable: t('appCommon.message.updateNotAvailableYet'),
 			updateFailed: t('appCommon.message.updateFailed'),
