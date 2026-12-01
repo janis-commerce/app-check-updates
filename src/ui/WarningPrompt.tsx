@@ -11,6 +11,8 @@ interface WarningPromptProps {
 	onClose: () => void;
 }
 
+const ICON_SIZE = 48;
+
 const styles = StyleSheet.create({
 	modal: {
 		alignSelf: 'stretch',
@@ -55,7 +57,7 @@ const WarningPrompt = ({blockingDate, texts, onUpdate, onClose}: WarningPromptPr
 			oncloseCallback={onClose}
 			modalContainerStyle={styles.modal}>
 			<View style={styles.content}>
-				<Icon name="exclamation_triangle_bold" size={48} color={palette.warning.main} />
+				<Icon name="exclamation_triangle_bold" size={ICON_SIZE} color={palette.warning.main} />
 				<Typography type="heading" size="small" style={styles.title}>
 					{texts.warningTitle(date)}
 				</Typography>

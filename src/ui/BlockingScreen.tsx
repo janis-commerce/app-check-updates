@@ -10,13 +10,19 @@ interface BlockingScreenProps {
 	onUpdate: () => Promise<UpdateResult>;
 }
 
+const ICON_SIZE = 48;
+// Distances of the Figma frame (Orders App, blocking screen): the content starts below the status bar
+// and the button sits above the bottom navigation
+const TOP_SPACING = 80;
+const BUTTON_BOTTOM_SPACING = 97;
+
 const styles = StyleSheet.create({
 	container: {
 		flex: 1,
 		justifyContent: 'space-between',
 		paddingHorizontal: 32,
-		paddingTop: 80,
-		paddingBottom: 97,
+		paddingTop: TOP_SPACING,
+		paddingBottom: BUTTON_BOTTOM_SPACING,
 	},
 	content: {
 		alignItems: 'center',
@@ -49,7 +55,7 @@ const BlockingScreen = ({blockingDate, texts, onUpdate}: BlockingScreenProps) =>
 			<View style={styles.container}>
 				<View style={styles.content}>
 					<View style={styles.iconCircle}>
-						<Icon name="lock" size={48} color={palette.error.main} />
+						<Icon name="lock" size={ICON_SIZE} color={palette.error.main} />
 					</View>
 					<Typography type="heading" size="large" style={styles.title}>
 						{texts.blockingTitle}
