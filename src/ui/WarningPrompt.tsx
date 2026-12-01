@@ -1,8 +1,9 @@
 import React from 'react';
 import {StyleSheet, View} from 'react-native';
-import {Button, Icon, Modal, Typography, palette} from '@janiscommerce/ui-native';
+import {Icon, Modal, Typography, palette} from '@janiscommerce/ui-native';
 import {VersionCheckTexts} from './texts';
 import useUpdateAction, {UpdateResult} from './useUpdateAction';
+import PromptActions from './PromptActions';
 
 interface WarningPromptProps {
 	blockingDate: string;
@@ -35,13 +36,6 @@ const styles = StyleSheet.create({
 	actions: {
 		alignSelf: 'stretch',
 	},
-	laterButton: {
-		marginTop: 8,
-	},
-	feedback: {
-		marginTop: 16,
-		textAlign: 'center',
-	},
 });
 
 const WarningPrompt = ({blockingDate, texts, onUpdate, onClose}: WarningPromptProps) => {
@@ -66,16 +60,13 @@ const WarningPrompt = ({blockingDate, texts, onUpdate, onClose}: WarningPromptPr
 				</Typography>
 			</View>
 			<View style={styles.actions}>
-				<Button value={texts.updateButton} isLoading={isUpdating} onPress={handleUpdate} />
-				<Button
-					value={texts.laterButton}
-					type="secondary"
-					variant="text"
-					style={styles.laterButton}
-					disabled={isUpdating}
-					onPress={onClose}
+				<PromptActions
+					texts={texts}
+					isUpdating={isUpdating}
+					feedback={feedback}
+					onUpdate={handleUpdate}
+					onClose={onClose}
 				/>
-				{!!feedback && <Typography style={styles.feedback}>{feedback}</Typography>}
 			</View>
 		</Modal>
 	);

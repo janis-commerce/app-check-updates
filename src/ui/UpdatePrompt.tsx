@@ -1,9 +1,10 @@
 import React from 'react';
 import {StyleSheet} from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
-import {Button, SwipeUp, SwipeUpView, Typography} from '@janiscommerce/ui-native';
+import {SwipeUp, SwipeUpView, Typography} from '@janiscommerce/ui-native';
 import {VersionCheckTexts} from './texts';
 import useUpdateAction, {UpdateResult} from './useUpdateAction';
+import PromptActions from './PromptActions';
 
 interface UpdatePromptProps {
 	title: string;
@@ -26,13 +27,6 @@ const styles = StyleSheet.create({
 		marginTop: 16,
 		marginBottom: 23,
 	},
-	laterButton: {
-		marginTop: 8,
-	},
-	feedback: {
-		marginTop: 16,
-		textAlign: 'center',
-	},
 });
 
 const UpdatePrompt = ({title, message, texts, onUpdate, onClose}: UpdatePromptProps) => {
@@ -53,16 +47,13 @@ const UpdatePrompt = ({title, message, texts, onUpdate, onClose}: UpdatePromptPr
 				<Typography type="body" size="large" style={[styles.text, styles.message]}>
 					{message}
 				</Typography>
-				<Button value={texts.updateButton} isLoading={isUpdating} onPress={handleUpdate} />
-				<Button
-					value={texts.laterButton}
-					type="secondary"
-					variant="text"
-					style={styles.laterButton}
-					disabled={isUpdating}
-					onPress={onClose}
+				<PromptActions
+					texts={texts}
+					isUpdating={isUpdating}
+					feedback={feedback}
+					onUpdate={handleUpdate}
+					onClose={onClose}
 				/>
-				{!!feedback && <Typography style={styles.feedback}>{feedback}</Typography>}
 				{/* A spacer and not a wrapper: wrapping the content collapses the dynamic sizing of the sheet.
 				    SafeAreaView reads the inset natively, since the sheet is drawn outside the app's SafeAreaProvider */}
 				<SafeAreaView edges={['bottom']} />
