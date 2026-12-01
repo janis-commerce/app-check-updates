@@ -222,6 +222,26 @@ describe('VersionCheckProvider', () => {
 			expect(mockStorageSet).toHaveBeenCalledWith('postponed.warning', true, {expiresAt: 120});
 		});
 
+		it('cannot be closed while the update is downloading', async () => {
+			let resolveUpdate!: (result: string) => void;
+			mockUpdateApp.mockReturnValueOnce(new Promise((resolve) => (resolveUpdate = resolve)));
+			const renderer = renderProvider();
+			await runCheck(WARNING_TIME);
+
+			act(() => {
+				renderer.root
+					.findAllByType(Button)
+					.find(({props}) => props.value === texts.updateButton)
+					?.props.onPress();
+			});
+
+			expect(renderer.root.findByType(Modal).props.canClose).toBe(false);
+
+			await act(async () => resolveUpdate('failed'));
+
+			expect(renderer.root.findByType(Modal).props.canClose).toBe(true);
+		});
+
 		it('uses the TTL the app configures', async () => {
 			const renderer = renderProvider({warningTtl: 30});
 			await runCheck(WARNING_TIME);
