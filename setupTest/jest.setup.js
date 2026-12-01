@@ -70,6 +70,10 @@ jest.mock('@janiscommerce/app-storage', () => {
 });
 
 // The real package pulls peers (reanimated, gesture-handler) that are not installed here
+jest.mock('react-native-safe-area-context', () => ({
+	SafeAreaView: ({children}) => children,
+}));
+
 jest.mock('@janiscommerce/ui-native', () => ({
 	Modal: ({children}) => children,
 	SwipeUp: ({children}) => children,

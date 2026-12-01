@@ -1,5 +1,6 @@
 import React from 'react';
 import {StyleSheet} from 'react-native';
+import {SafeAreaView} from 'react-native-safe-area-context';
 import {Button, SwipeUp, SwipeUpView, Typography} from '@janiscommerce/ui-native';
 import {VersionCheckTexts} from './texts';
 import useUpdateAction, {UpdateResult} from './useUpdateAction';
@@ -62,6 +63,9 @@ const UpdatePrompt = ({title, message, texts, onUpdate, onClose}: UpdatePromptPr
 					onPress={onClose}
 				/>
 				{!!feedback && <Typography style={styles.feedback}>{feedback}</Typography>}
+				{/* A spacer and not a wrapper: wrapping the content collapses the dynamic sizing of the sheet.
+				    SafeAreaView reads the inset natively, since the sheet is drawn outside the app's SafeAreaProvider */}
+				<SafeAreaView edges={['bottom']} />
 			</SwipeUpView>
 		</SwipeUp>
 	);
