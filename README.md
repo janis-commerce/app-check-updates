@@ -38,7 +38,9 @@ The current time comes from the server (`Date` + `Age` headers). Offline, the la
 
 ### Usage
 
-Mount the provider in the logged-in part of the app, where the user's language is already set, so the texts arrive translated. The modals open over the whole screen wherever the provider is placed.
+Mount the provider in the logged-in part of the app, where the user's language is already set, so the texts arrive translated.
+
+The blocking screen and the warning are modals and open over the whole screen. The new version prompt is a bottom sheet (ui-native `SwipeUp`) drawn inside the view that holds the provider: mount it at the root of the app, inside `GestureHandlerRootView`, so the sheet spans the whole screen. The sheet doesn't dim the screen nor block the touches behind it.
 
 ```javascript
 import {VersionCheckProvider, useVersionCheck} from '@janiscommerce/app-check-updates';
@@ -101,6 +103,7 @@ This package requires the following peer dependencies to be installed in your ap
 | [@janiscommerce/app-storage](https://www.npmjs.com/package/@janiscommerce/app-storage)         | >= 1.3.0  |
 | [@janiscommerce/app-device-info](https://www.npmjs.com/package/@janiscommerce/app-device-info) | >= 1.4.0  |
 | [@janiscommerce/app-crashlytics](https://www.npmjs.com/package/@janiscommerce/app-crashlytics) | >= 2.1.0  |
+| [react-native-safe-area-context](https://www.npmjs.com/package/react-native-safe-area-context) | >= 4.6.0  |
 
 ### Android Configuration
 
