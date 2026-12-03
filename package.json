@@ -8,7 +8,7 @@
 		"start": "react-native start",
 		"lint": "eslint .",
 		"test": "jest",
-		"prepare": "husky install",
+		"prepare": "husky install && npm run build",
 		"validate:code": "npm run lint -- --fix && tsc --noEmit && npm t",
 		"test:commit": "jest --colors --bail --findRelatedTests",
 		"test:coverage": "tsc --noEmit && jest --collectCoverage",
